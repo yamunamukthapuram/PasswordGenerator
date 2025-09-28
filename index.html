@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dark Mode Toggle -->
+  <div class="top-bar">
+    <label class="dark-mode-switch">
+      <input type="checkbox" id="darkModeToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <main class="container">
+    <div class="card">
+      <h1>Password Generator</h1>
+
+      <!-- Output Row -->
+      <div class="output-row">
+        <div class="password-wrapper">
+          <input id="passwordOutput" class="password-output" type="password" readonly placeholder="Your password will appear here">
+          <span id="clearGenerated" class="delete-btn" style="display:none;">✖</span>
+        </div>
+        <button id="toggleVisibility">Show</button>
+        <button id="copyBtn">Copy</button>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <label for="lengthRange">Length: <span id="lengthValue">16</span></label>
+        <input id="lengthRange" type="range" min="4" max="32" value="16">
+
+        <div class="checkboxes">
+          <label><input type="checkbox" id="lowercase" checked> Lowercase</label>
+          <label><input type="checkbox" id="uppercase" checked> Uppercase</label>
+          <label><input type="checkbox" id="numbers" checked> Numbers</label>
+          <label><input type="checkbox" id="symbols"> Symbols</label>
+        </div>
+
+        <button id="generateBtn" class="generate">Generate Password</button>
+      </div>
+
+      <!-- Strength Meter -->
+      <div class="strength">
+        <span id="strengthFeedback">Strength: —</span>
+        <progress id="strengthBar" value="0" max="100"></progress>
+      </div>
+
+      <!-- Password History -->
+      <div class="history">
+        <h3>Password History</h3>
+        <ul id="historyList"></ul>
+      </div>
+
+      <small class="note">
+        Tip: Use a length ≥ 12 and include multiple character types for a strong password.
+      </small>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
